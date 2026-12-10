@@ -3,12 +3,17 @@ import { createApp } from "vue";
 import { createRouter, createWebHistory } from "vue-router";
 
 import App from "./App.vue";
+
 import Home from "./views/Home.vue";
 import Products from "./views/Products.vue";
 import CartView from "./views/CartView.vue";
 import FavoritesView from "./views/FavoritesView.vue";
 import ProfileView from "./views/ProfileView.vue";
+import AdminUsersView from "./views/AdminUsersView.vue";
+import AdminProductsView from "./views/AdminProductsView.vue";
+import ProductDetailsView from "./views/ProductDetailsView.vue";
 
+// CSS
 import "./styles/main.css";
 import "./styles/Navbar.css";
 import "./styles/Hero.css";
@@ -19,9 +24,11 @@ import "./styles/Newsletter.css";
 import "./styles/Footer.css";
 import "./styles/Responsive.css";
 import "./styles/CartFavorites.css";
+import "./styles/ProductDetails.css";
+
 import "bootstrap-icons/font/bootstrap-icons.css";
 
-
+// ROUTER
 const router = createRouter({
   history: createWebHistory(),
 
@@ -37,6 +44,11 @@ const router = createRouter({
       component: Products
     },
     {
+      path: "/products/:id",
+      name: "product-details",
+      component: ProductDetailsView
+    },
+    {
       path: "/cart",
       name: "cart",
       component: CartView
@@ -47,10 +59,20 @@ const router = createRouter({
       component: FavoritesView
     },
     {
-  path: "/profile",
-  name: "profile",
-  component: ProfileView
-}
+      path: "/profile",
+      name: "profile",
+      component: ProfileView
+    },
+    {
+      path: "/admin/users",
+      name: "admin-users",
+      component: AdminUsersView
+    },
+    {
+      path: "/admin/products",
+      name: "admin-products",
+      component: AdminProductsView
+    }
   ]
 });
 

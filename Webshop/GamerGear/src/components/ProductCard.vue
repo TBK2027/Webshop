@@ -1,6 +1,7 @@
 
 <template>
   <article class="product">
+
     <div class="pic" :class="product.accent">
 
       <span
@@ -15,7 +16,7 @@
         class="heart"
         :class="{ 'is-favorite': favorite }"
         :aria-pressed="favorite"
-        aria-label="Hozzáadás a kedvencekhez"
+        aria-label="Kedvencek"
         @click="handleToggleFavorite"
       >
         {{ favorite ? "♥" : "♡" }}
@@ -26,6 +27,7 @@
         :alt="product.name"
         class="product-image"
       />
+
     </div>
 
     <div class="info">
@@ -44,6 +46,18 @@
     >
       Kosárba
     </button>
+
+    <RouterLink
+      :to="{
+        name: 'product-details',
+        params: { id: product.id }
+      }"
+      class="details-link"
+    >
+      Részletek
+      <i class="bi bi-arrow-right"></i>
+    </RouterLink>
+
   </article>
 </template>
 
