@@ -3,17 +3,15 @@
   <footer>
     <div class="footer wrap">
 
-      <!-- BRAND -->
       <div>
         <div class="brand">
-          <b>N</b>
-          <span>GAMER<span class="dim">SHOP</span></span>
+          <img class="logo" alt="GamerGear logó" :src="logo" />
         </div>
 
         <p>Letisztult forma. Erős karakter. Neon energia.</p>
       </div>
 
-      <!-- KAPCSOLAT -->
+
       <div>
         <h4>KAPCSOLAT</h4>
         <a href="mailto:hello@gamergear.hu">hello@gamergear.hu</a>
@@ -21,7 +19,7 @@
         <span>Budapest</span>
       </div>
 
-      <!-- INFORMÁCIÓ -->
+
       <div>
         <h4>INFORMÁCIÓ</h4>
         <span>Rólunk</span>
@@ -33,7 +31,6 @@
         <span>ÁSZF</span>
       </div>
 
-      <!-- FIÓK -->
       <div>
         <h4>FIÓK</h4>
         <RouterLink to="/profile">Profil</RouterLink>
@@ -48,7 +45,7 @@
         </RouterLink>
       </div>
 
-      <!-- SOCIAL MEDIA -->
+
       <div>
         <h4>SOCIAL MEDIA</h4>
 
@@ -69,3 +66,7 @@
 
   </footer>
 </template>
+
+<script setup>
+import logo from "../assets/logo.png";
+</script>

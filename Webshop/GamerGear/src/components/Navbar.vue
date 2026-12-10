@@ -4,7 +4,8 @@
     <div class="nav-inner">
 
       <RouterLink class="brand" to="/">
-        <b>G</b>
+        <img class="logo" alt="GamerGear logó" :src="logo" />
+          
 
         <span>GAMER
           <span class="dim">GEAR</span>
@@ -104,6 +105,7 @@
 import { ref, computed, nextTick } from "vue";
 import { useRouter } from "vue-router";
 
+import logo from "../assets/logo.png";
 import { cartItems } from "../services/cartService";
 import { favorites } from "../services/favoriteService";
 
