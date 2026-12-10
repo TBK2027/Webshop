@@ -97,3 +97,8 @@ nav a:hover,nav .router-link-active {
   padding:0 15px;
   font-weight:800;
 }
+
+.logo {
+  width: 40px;
+  height: auto;
+}
