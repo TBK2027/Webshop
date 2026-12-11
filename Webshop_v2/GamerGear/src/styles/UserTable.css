@@ -1,0 +1,127 @@
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.users-table th {
+  padding: 16px 13px;
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #292929;
+  white-space: nowrap;
+}
+
+.users-table td {
+  padding: 16px 13px;
+  color: #aaa;
+  font-size: 11px;
+  border-bottom: 1px solid #202020;
+}
+
+.users-table tr:last-child td {
+  border-bottom: none;
+}
+
+.user-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 185px;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #202020;
+  color: #b7ff00;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.user-identity strong,
+.user-identity small {
+  display: block;
+}
+
+.user-identity strong {
+  color: #eee;
+  font-size: 12px;
+}
+
+.user-identity small {
+  margin-top: 5px;
+  color: #777;
+  font-size: 10px;
+}
+
+.own-account {
+  display: inline-block;
+  margin-top: 5px;
+  color: #b7ff00;
+  font-size: 9px;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.role-badge.admin {
+  color: #b7ff00;
+  background: #1b2508;
+}
+
+.role-badge.guest {
+  color: #aaa;
+  background: #202020;
+}
+
+.user-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.user-actions button {
+  width: 33px;
+  height: 33px;
+  background: #151515;
+  border: 1px solid #303030;
+  cursor: pointer;
+}
+
+.edit-button {
+  color: #b7ff00;
+}
+
+.delete-button {
+  color: #ff7777;
+}
+
+.user-actions button:hover:not(:disabled) {
+  border-color: currentColor;
+}
+
+.user-actions button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.no-users {
+  padding: 45px !important;
+  text-align: center;
+  color: #777 !important;
+}

@@ -1,0 +1,274 @@
+
+/* OLDAL */
+
+.details-page {
+  padding-top: 45px;
+  padding-bottom: 90px;
+  color: #eee;
+  min-height: 65vh;
+}
+
+/* NAVIGÁCIÓ */
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 35px;
+  color: #666;
+  font-size: 11px;
+}
+
+.breadcrumbs a {
+  color: #888;
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: #b7ff00;
+}
+
+.breadcrumbs span:last-child {
+  color: #b7ff00;
+}
+
+/* TERMÉK ELRENDEZÉS */
+
+.details-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+/* TERMÉKKÉP */
+
+.details-image-container {
+  position: relative;
+  min-height: 480px;
+  display: grid;
+  place-items: center;
+  background: #090909;
+  border: 1px solid #292929;
+  padding: 35px;
+}
+
+.details-image {
+  width: 100%;
+  height: 410px;
+  object-fit: contain;
+}
+
+.details-badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 8px 12px;
+  background: #b7ff00;
+  color: #080808;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+/* TERMÉK INFORMÁCIÓK */
+
+.details-eyebrow {
+  color: #b7ff00;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.details-info h1 {
+  margin-top: 17px;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 900;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.details-info h1 span {
+  color: #b7ff00;
+}
+
+.details-divider {
+  height: 1px;
+  background: #292929;
+  margin: 25px 0;
+}
+
+.details-description {
+  color: #999;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* TERMÉK ADATAI */
+
+.details-data {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin: 30px 0;
+}
+
+.details-data div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.details-data span {
+  color: #777;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.details-data strong {
+  color: #eee;
+  font-size: 13px;
+}
+
+/* ÁR */
+
+.details-price {
+  color: #b7ff00;
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 25px;
+}
+
+/* GOMBOK */
+
+.details-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.details-buttons button {
+  min-height: 48px;
+  padding: 0 18px;
+  font-weight: 800;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.details-cart-button {
+  flex: 1;
+  background: #b7ff00;
+  border: 1px solid #b7ff00;
+  color: #080808;
+}
+
+.details-cart-button:hover {
+  background: #d0ff55;
+}
+
+.details-favorite-button {
+  background: transparent;
+  border: 1px solid #383838;
+  color: #ddd;
+}
+
+.details-favorite-button:hover,
+.details-favorite-button.active {
+  border-color: #b7ff00;
+  color: #b7ff00;
+}
+
+.details-buttons i {
+  margin-right: 7px;
+  font-size: 15px;
+}
+
+/* ÜZENET */
+
+.details-message {
+  margin-top: 18px;
+  color: #b7ff00;
+  font-size: 12px;
+}
+
+/* VISSZA GOMB */
+
+.back-link {
+  display: inline-block;
+  margin-top: 30px;
+  color: #888;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: #b7ff00;
+}
+
+/* BETÖLTÉS ÉS HIBA */
+
+.details-status,
+.empty-product {
+  padding: 80px 20px;
+  text-align: center;
+  color: #aaa;
+}
+
+.details-status.error {
+  color: #ff7777;
+}
+
+.empty-product i {
+  display: block;
+  margin-bottom: 20px;
+  color: #b7ff00;
+  font-size: 45px;
+}
+
+.empty-product h2 {
+  margin-bottom: 20px;
+}
+
+.empty-product a {
+  color: #b7ff00;
+  text-decoration: none;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .details-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .details-image-container {
+    min-height: 350px;
+  }
+
+  .details-image {
+    height: 300px;
+  }
+}
+
+/* MOBIL */
+
+@media (max-width: 500px) {
+  .details-buttons {
+    flex-direction: column;
+  }
+
+  .details-buttons button {
+    width: 100%;
+  }
+
+  .details-image-container {
+    min-height: 280px;
+  }
+
+  .details-image {
+    height: 240px;
+  }
+}
