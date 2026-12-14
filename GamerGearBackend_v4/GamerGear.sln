@@ -1,0 +1,36 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GamerGear.Domain", "GamerGear.Domain\GamerGear.Domain.csproj", "{4E6C9A72-2A4A-5C16-BBF7-E393BF6F4F80}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GamerGear.Application", "GamerGear.Application\GamerGear.Application.csproj", "{5144AB67-3A9B-5DEB-A302-728F764217A1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GamerGear.Infrastructure", "GamerGear.Infrastructure\GamerGear.Infrastructure.csproj", "{2B368400-320F-5A15-8631-A5142182F653}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GamerGear.API", "GamerGear.API\GamerGear.API.csproj", "{66DD9822-5404-5406-A6E6-2B178CC371F0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4E6C9A72-2A4A-5C16-BBF7-E393BF6F4F80}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4E6C9A72-2A4A-5C16-BBF7-E393BF6F4F80}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4E6C9A72-2A4A-5C16-BBF7-E393BF6F4F80}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4E6C9A72-2A4A-5C16-BBF7-E393BF6F4F80}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5144AB67-3A9B-5DEB-A302-728F764217A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5144AB67-3A9B-5DEB-A302-728F764217A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5144AB67-3A9B-5DEB-A302-728F764217A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5144AB67-3A9B-5DEB-A302-728F764217A1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B368400-320F-5A15-8631-A5142182F653}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B368400-320F-5A15-8631-A5142182F653}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B368400-320F-5A15-8631-A5142182F653}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B368400-320F-5A15-8631-A5142182F653}.Release|Any CPU.Build.0 = Release|Any CPU
+		{66DD9822-5404-5406-A6E6-2B178CC371F0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{66DD9822-5404-5406-A6E6-2B178CC371F0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{66DD9822-5404-5406-A6E6-2B178CC371F0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{66DD9822-5404-5406-A6E6-2B178CC371F0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
