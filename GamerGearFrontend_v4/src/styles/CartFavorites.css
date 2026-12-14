@@ -1,0 +1,352 @@
+
+/* OLDALAK */
+
+.shop-page {
+  width: 92%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 75px 0;
+  color: #f5f5f5;
+}
+
+.shop-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 45px;
+}
+
+.shop-eyebrow {
+  color: #b7ff00;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.shop-page-header h1 {
+  font-size: clamp(38px, 5vw, 65px);
+  font-weight: 900;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.shop-page-header h1 span {
+  color: #b7ff00;
+}
+
+.shop-page-header p {
+  color: #999;
+  margin-top: 12px;
+}
+
+.continue-shopping {
+  color: #b7ff00;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.continue-shopping:hover {
+  text-decoration: underline;
+}
+
+/* ÜRES OLDAL */
+
+.empty-state {
+  padding: 85px 20px;
+  text-align: center;
+  border: 1px solid #292929;
+  background: #080808;
+}
+
+.empty-icon {
+  display: block;
+  font-size: 65px;
+  color: #b7ff00;
+  margin-bottom: 20px;
+}
+
+.empty-state h2 {
+  font-size: 25px;
+}
+
+.empty-state p {
+  color: #999;
+  margin: 15px 0 25px;
+}
+
+.shop-button {
+  display: inline-block;
+  background: #b7ff00;
+  color: #000;
+  padding: 14px 24px;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+/* KOSÁR */
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 35px;
+  align-items: start;
+}
+
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cart-item,
+.favorite-item {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 22px;
+  background: #090909;
+  border: 1px solid #292929;
+}
+
+.cart-item-image,
+.favorite-item-image {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  background: #111;
+}
+
+.cart-item-info,
+.favorite-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-info small,
+.favorite-item-info small {
+  color: #b7ff00;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cart-item-info h3,
+.favorite-item-info h3 {
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.cart-item-info p,
+.favorite-item-info p {
+  color: #aaa;
+}
+
+.cart-item-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  border: 1px solid #333;
+}
+
+.quantity-control button {
+  background: transparent;
+  color: #b7ff00;
+  border: none;
+  padding: 8px 13px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.quantity-control button:disabled {
+  color: #555;
+  cursor: not-allowed;
+}
+
+.quantity-control span {
+  padding: 0 10px;
+}
+
+.cart-item-total {
+  color: #b7ff00;
+}
+
+.remove-button,
+.remove-favorite-button {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.remove-button:hover,
+.remove-favorite-button:hover {
+  color: #ff5555;
+}
+
+/* ÖSSZESÍTÉS */
+
+.order-summary {
+  background: #090909;
+  border: 1px solid #292929;
+  padding: 25px;
+}
+
+.order-summary h2 {
+  margin-bottom: 25px;
+  font-size: 21px;
+}
+
+.summary-row,
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 18px 0;
+}
+
+.summary-row span {
+  color: #999;
+}
+
+.summary-divider {
+  height: 1px;
+  background: #333;
+  margin: 25px 0;
+}
+
+.summary-total {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.summary-total strong {
+  color: #b7ff00;
+  text-align: right;
+}
+
+.clear-cart-button {
+  width: 100%;
+  background: #b7ff00;
+  color: #000;
+  border: none;
+  padding: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.clear-cart-button:hover,
+.shop-button:hover {
+  background: #d0ff55;
+}
+
+.summary-note {
+  color: #777;
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+/* KEDVENCEK */
+
+.favorites-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.favorite-item-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+.add-to-cart-button {
+  background: #b7ff00;
+  color: #000;
+  border: none;
+  padding: 12px 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.add-to-cart-button:hover {
+  background: #d0ff55;
+}
+
+/* NAVBAR DARABSZÁM */
+
+.tools .tool-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+.nav-count {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #b7ff00;
+  color: #000;
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+/* MOBILNÉZET */
+
+@media (max-width: 850px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .order-summary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .shop-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cart-item,
+  .favorite-item {
+    flex-wrap: wrap;
+  }
+
+  .cart-item-image,
+  .favorite-item-image {
+    width: 85px;
+    height: 85px;
+  }
+
+  .cart-item-actions,
+  .favorite-item-actions {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
