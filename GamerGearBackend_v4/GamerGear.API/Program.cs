@@ -87,6 +87,7 @@ app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapFallbackToFile("index.html");
 // A migrációt előbb a dotnet ef database update paranccsal kell alkalmazni.
 using (var scope = app.Services.CreateScope())
 {
