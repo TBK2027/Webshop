@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5080/api/orders";
+const API_URL = "/api/orders";
 
 async function apiRequest(url, options = {}) {
   const token = localStorage.getItem("gamergear_token");
