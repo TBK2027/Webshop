@@ -1,7 +1,7 @@
 
 import { ref } from "vue";
 
-const API_URL = "http://localhost:5080/api/favorites";
+const API_URL = "/api/favorites";
 
 export const favorites = ref([]);
 
