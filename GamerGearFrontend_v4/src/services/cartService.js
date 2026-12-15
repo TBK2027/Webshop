@@ -1,7 +1,7 @@
 
 import { ref } from "vue";
 
-const API_URL = "http://localhost:5080/api/cart";
+const API_URL = "/api/cart";
 
 export const cartItems = ref([]);
 
