@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5080/api/user";
+const API_URL = "/api/user";
 
 // Közös API kérés
 async function apiRequest(url, options = {}) {
