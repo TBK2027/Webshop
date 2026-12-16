@@ -9,7 +9,7 @@ namespace GamerGearWpf;
 
 public class ApiClient
 {
-    public const string BaseUrl = "http://localhost:5080/api";
+    public const string BaseUrl = "https://gamegear.tryasp.net/api";
     private readonly HttpClient _http = new() { BaseAddress = new Uri(BaseUrl + "/") };
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
     public string? Token { get; private set; }
