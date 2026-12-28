@@ -11,8 +11,17 @@
         <Border Grid.Column="0" Background="#101411" BorderBrush="#29332B" BorderThickness="0,0,1,0" Padding="18">
             <DockPanel LastChildFill="True">
                 <StackPanel DockPanel.Dock="Top">
-                    <Image Source="/GamerGearWpf;component/Assets/logo.png" Height="94" Width="190" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,2,0,14"/>
-                    <TextBlock Text="DESKTOP CONTROL" Foreground="#8C998F" FontSize="10" FontWeight="Bold" Margin="4,0,0,20"/>
+                    
+                    <Border Width="180" Height="125" CornerRadius="16" ClipToBounds="True" HorizontalAlignment="Center" Margin="0,4,0,20">
+                        <Border.Clip>
+                            <RectangleGeometry Rect="0,0,180,125"
+                           RadiusX="16"
+                           RadiusY="16"/>
+                        </Border.Clip>
+
+                        <Image Source="/GamerGearWpf;component/Assets/logo.png" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+
                     <TextBlock Text="FŐMENÜ" Foreground="#718074" FontSize="10" FontWeight="Bold" Margin="5,0,0,8"/>
                     <Button Content="▦   Áttekintés" HorizontalContentAlignment="Left" Background="#263222" Foreground="#B7FF00" Click="Home_Click"/>
                     <Button Content="▣   Termékek" HorizontalContentAlignment="Left" Background="Transparent" Foreground="#E5EAE5" Click="Products_Click"/>
@@ -25,6 +34,7 @@
                     <Button Content="♙   Felhasználók" HorizontalContentAlignment="Left" Background="Transparent" Foreground="#E5EAE5" Click="Users_Click"/>
                     <Button Content="＋   Új termék" HorizontalContentAlignment="Left" Click="NewProduct_Click" Margin="4,10,4,4"/>
                 </StackPanel>
+                
                 <StackPanel DockPanel.Dock="Bottom">
                     <Border Height="1" Background="#29332B" Margin="0,10,0,12"/>
                     <TextBlock x:Name="SessionText" Text="Nincs bejelentkezve" Foreground="#A0AAA1" FontSize="11" Margin="4,0,4,7"/>
@@ -33,6 +43,7 @@
                 </StackPanel>
             </DockPanel>
         </Border>
+        
         <Grid Grid.Column="1" Margin="30,26,30,22" Background="#090B0A">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -43,7 +54,7 @@
             <StackPanel Grid.Row="0" Margin="0,0,0,24">
                 <TextBlock Text="GAMER GEAR VEZÉRLŐPULT" FontSize="11" Foreground="#B7FF00" FontWeight="Bold"/>
                 <TextBlock Text="Áttekintés" FontSize="30" FontWeight="SemiBold" Margin="0,5,0,2"/>
-                <TextBlock Text="Minden fontos webshopművelet egy helyen." Foreground="#A0AAA1" FontSize="13"/>
+                <TextBlock Text="Minden fontos művelet egy helyen." Foreground="#A0AAA1" FontSize="13"/>
             </StackPanel>
             <UniformGrid Grid.Row="1" Columns="3" Margin="-5,0,-5,18">
                 <Border Background="#121613" BorderBrush="#29332B" BorderThickness="1" Padding="17" Margin="5">
