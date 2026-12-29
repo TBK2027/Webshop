@@ -12,17 +12,266 @@ public class ProductsWindow : Window
     public ProductsWindow()
     {
         Ui.ApplyTheme(this);
-        Title="GamerGear | Termékek"; Width=1120; Height=700; WindowStartupLocation=WindowStartupLocation.CenterOwner;
+
+        Title = "GamerGear | Termékek";
+
+        Width = 1120;
+
+        Height = 700;
+
+        MinWidth = 680;
+
+        MinHeight = 500;
+
+        WindowStartupLocation = WindowStartupLocation.CenterOwner;
+
         category.MinWidth=130; brand.MinWidth=130; sort.MinWidth=150;
         sort.ItemsSource=new[]{"default","price-asc","price-desc","name-asc"}; sort.SelectedIndex=0;
-        var filter=Ui.Row(Ui.Text("Keresés"),search,Ui.Text("Kategória"),category,Ui.Text("Márka"),brand,Ui.Text("Min. ár"),min,Ui.Text("Max. ár"),max,Ui.Text("Rendezés"),sort,
-            Ui.Button("Szűrés",async (_,__)=>await Load()),Ui.Button("Törlés",(_,__)=>Reset(),true));
-        var actions=Ui.Row(Ui.Button("Részletek",(_,__)=>OpenDetails()),Ui.Button("Kosárba",async (_,__)=>await AddCart()),Ui.Button("Kedvenc ★",async (_,__)=>await AddFavorite(),true),
-            Ui.Button("Új termék",(_,__)=>Create()),Ui.Button("Szerkesztés",(_,__)=>Edit()),Ui.Button("Törlés",async (_,__)=>await Delete(),true));
-        grid.AutoGenerateColumns=true; grid.IsReadOnly=true; grid.SelectionMode=DataGridSelectionMode.Single;
-        var root=Ui.Column(Ui.Text("TERMÉKKÍNÁLAT",11,true,Ui.Accent),Ui.Text("Keresés és termékkezelés",23,true),filter,actions,grid);
-        Content=new Border{Background=Ui.Panel,Padding=new Thickness(16),Child=root}; Loaded+=async (_,__)=>await Load();
+
+        var filter = new WrapPanel
+        {
+            Orientation = Orientation.Horizontal,
+
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+
+            Margin = new Thickness(0, 10, 0, 10)
+        };
+
+        filter.Children.Add(
+        CreateFilterField("Keresés", search, 170)
+        );
+
+        filter.Children.Add(
+            CreateFilterField("Kategória", category, 150)
+        );
+
+        filter.Children.Add(
+            CreateFilterField("Márka", brand, 150)
+        );
+
+        filter.Children.Add(
+            CreateFilterField("Min. ár", min, 120)
+        );
+
+        filter.Children.Add(
+            CreateFilterField("Max. ár", max, 120)
+        );
+
+        filter.Children.Add(
+            CreateFilterField("Rendezés", sort, 170)
+        );
+
+        var filterButtons = new WrapPanel
+        {
+            Orientation = Orientation.Horizontal,
+
+            VerticalAlignment = VerticalAlignment.Bottom,
+
+            Margin = new Thickness(4, 0, 4, 12)
+        };
+
+        filterButtons.Children.Add(
+            Ui.Button(
+                "Szűrés",
+                async (_, __) => await Load()
+            )
+        );
+
+        filterButtons.Children.Add(
+            Ui.Button(
+                "Törlés",
+                (_, __) => Reset(),
+                true
+            )
+        );
+
+        filter.Children.Add(filterButtons);
+
+
+        var actions = new WrapPanel
+        {
+            Orientation = Orientation.Horizontal,
+
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+
+            Margin = new Thickness(0, 0, 0, 10)
+        };
+
+        actions.Children.Add(
+            Ui.Button(
+                "Részletek",
+                (_, __) => OpenDetails()
+            )
+        );
+
+        actions.Children.Add(
+            Ui.Button(
+                "Kosárba",
+                async (_, __) => await AddCart()
+            )
+        );
+
+        actions.Children.Add(
+            Ui.Button(
+                "Kedvenc ★",
+                async (_, __) => await AddFavorite(),
+                true
+            )
+        );
+
+        actions.Children.Add(
+            Ui.Button(
+                "Új termék",
+                (_, __) => Create()
+            )
+        );
+
+        actions.Children.Add(
+            Ui.Button(
+                "Szerkesztés",
+                (_, __) => Edit()
+            )
+        );
+
+        actions.Children.Add(
+            Ui.Button(
+                "Törlés",
+                async (_, __) => await Delete(),
+                true
+            )
+        );
+
+
+        grid.AutoGenerateColumns = true;
+
+        grid.IsReadOnly = true;
+
+        grid.SelectionMode =
+            DataGridSelectionMode.Single;
+
+        grid.HorizontalAlignment =
+            HorizontalAlignment.Stretch;
+
+        grid.VerticalAlignment =
+            VerticalAlignment.Stretch;
+
+        grid.AutoGeneratingColumn += (sender, e) =>
+        {
+            if (e.PropertyName == nameof(Product.Image))
+            {
+                e.Cancel = true;
+            }
+        };
+
+        var root = new Grid();
+
+        root.RowDefinitions.Add(
+            new RowDefinition
+            {
+                Height = GridLength.Auto
+            }
+        );
+
+        root.RowDefinitions.Add(
+            new RowDefinition
+            {
+                Height = GridLength.Auto
+            }
+        );
+
+        root.RowDefinitions.Add(
+            new RowDefinition
+            {
+                Height = GridLength.Auto
+            }
+        );
+
+        root.RowDefinitions.Add(
+            new RowDefinition
+            {
+                Height = GridLength.Auto
+            }
+        );
+
+        root.RowDefinitions.Add(
+            new RowDefinition
+            {
+                Height = new GridLength(
+                    1,
+                    GridUnitType.Star
+                )
+            }
+        );
+
+        var smallTitle = Ui.Text(
+    "TERMÉKKÍNÁLAT",
+    11,
+    true,
+    Ui.Accent
+);
+
+        var mainTitle = Ui.Text(
+            "Keresés és termékkezelés",
+            23,
+            true
+        );
+
+        // 0. sor
+        Grid.SetRow(smallTitle, 0);
+
+        root.Children.Add(smallTitle);
+
+        // 1. sor
+        Grid.SetRow(mainTitle, 1);
+
+        root.Children.Add(mainTitle);
+
+        // 2. sor
+        Grid.SetRow(filter, 2);
+
+        root.Children.Add(filter);
+
+        // 3. sor
+        Grid.SetRow(actions, 3);
+
+        root.Children.Add(actions);
+
+        // 4. sor
+        Grid.SetRow(grid, 4);
+
+        root.Children.Add(grid);
+
+        Content = new Border
+        {
+            Background = Ui.Panel,
+            Padding = new Thickness(16),
+            Child = root
+        };
+
+        Loaded += async (_, __) => await Load();
     }
+
+    private StackPanel CreateFilterField(
+    string label,
+    FrameworkElement control,
+    double width)
+    {
+        var field = new StackPanel
+        {
+            Width = width,
+
+            Margin = new Thickness(4, 0, 4, 8)
+        };
+
+        field.Children.Add(
+            Ui.Text(label, 12, true, Ui.Muted)
+        );
+
+        field.Children.Add(control);
+
+        return field;
+    }
+
     async Task Load()
     {
         try

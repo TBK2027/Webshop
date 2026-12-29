@@ -23,15 +23,15 @@
                     </Border>
 
                     <TextBlock Text="FŐMENÜ" Foreground="#718074" FontSize="10" FontWeight="Bold" Margin="5,0,0,8"/>
-                    <Button Content="▦   Áttekintés" HorizontalContentAlignment="Left" Background="#263222" Foreground="#B7FF00" Click="Home_Click"/>
-                    <Button Content="▣   Termékek" HorizontalContentAlignment="Left" Background="Transparent" Foreground="#E5EAE5" Click="Products_Click"/>
-                    <Button Content="🛒   Kosár" HorizontalContentAlignment="Left" Background="Transparent" Foreground="#E5EAE5" Click="Cart_Click"/>
-                    <Button Content="♡   Kedvencek" HorizontalContentAlignment="Left" Background="Transparent" Foreground="#E5EAE5" Click="Favorites_Click"/>
+                    <Button Style="{StaticResource ActiveNavButton}" Content="▦   Áttekintés" Click="Home_Click"/>
+                    <Button Style="{StaticResource NavButton}" Content="▣   Termékek" Click="Products_Click"/>
+                    <Button Style="{StaticResource NavButton}" Content="🛒   Kosár" Click="Cart_Click"/>
+                    <Button Style="{StaticResource NavButton}" Content="♡   Kedvencek" Click="Favorites_Click"/>
                     <TextBlock Text="FIÓK" Foreground="#718074" FontSize="10" FontWeight="Bold" Margin="5,22,0,8"/>
-                    <Button Content="▤   Rendeléseim" HorizontalContentAlignment="Left" Background="Transparent" Foreground="#E5EAE5" Click="MyOrders_Click"/>
+                    <Button Style="{StaticResource NavButton}" Content="▤   Rendeléseim" Click="MyOrders_Click"/>
                     <TextBlock Text="ADMINISZTRÁCIÓ" Foreground="#718074" FontSize="10" FontWeight="Bold" Margin="5,22,0,8"/>
-                    <Button Content="▣   Rendelések kezelése" HorizontalContentAlignment="Left" Background="Transparent" Foreground="#E5EAE5" Click="AdminOrders_Click"/>
-                    <Button Content="♙   Felhasználók" HorizontalContentAlignment="Left" Background="Transparent" Foreground="#E5EAE5" Click="Users_Click"/>
+                    <Button Style="{StaticResource NavButton}" Content="▣   Rendelések kezelése" Click="AdminOrders_Click"/>
+                    <Button Style="{StaticResource NavButton}" Content="♙   Felhasználók" Click="Users_Click"/>
                     <Button Content="＋   Új termék" HorizontalContentAlignment="Left" Click="NewProduct_Click" Margin="4,10,4,4"/>
                 </StackPanel>
                 
@@ -39,7 +39,7 @@
                     <Border Height="1" Background="#29332B" Margin="0,10,0,12"/>
                     <TextBlock x:Name="SessionText" Text="Nincs bejelentkezve" Foreground="#A0AAA1" FontSize="11" Margin="4,0,4,7"/>
                     <Button x:Name="LoginButton" Content="Bejelentkezés" Click="Login_Click"/>
-                    <Button x:Name="LogoutButton" Content="Kilépés" Click="Logout_Click" Visibility="Collapsed" Background="#303A32" Foreground="White"/>
+                    <Button Style="{StaticResource SecondaryButton}" x:Name="LogoutButton" Content="Kilépés" Click="Logout_Click" Visibility="Collapsed"/>
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -57,34 +57,34 @@
                 <TextBlock Text="Minden fontos művelet egy helyen." Foreground="#A0AAA1" FontSize="13"/>
             </StackPanel>
             <UniformGrid Grid.Row="1" Columns="3" Margin="-5,0,-5,18">
-                <Border Background="#121613" BorderBrush="#29332B" BorderThickness="1" Padding="17" Margin="5">
+                <Border Background="#121613" BorderBrush="#29332B" BorderThickness="1" CornerRadius="12" Padding="17" Margin="5">
                     <StackPanel>
                         <TextBlock Text="TERMÉKKÍNÁLAT" Foreground="#A0AAA1" FontSize="10" FontWeight="Bold"/>
                         <TextBlock x:Name="ProductCount" Text="—" FontSize="29" Foreground="#B7FF00" FontWeight="Bold" Margin="0,7,0,0"/>
                     </StackPanel>
                 </Border>
-                <Border Background="#121613" BorderBrush="#29332B" BorderThickness="1" Padding="17" Margin="5">
+                <Border Background="#121613" BorderBrush="#29332B" BorderThickness="1" CornerRadius="12" Padding="17" Margin="5">
                     <StackPanel>
                         <TextBlock Text="KOSÁR TÉTELEI" Foreground="#A0AAA1" FontSize="10" FontWeight="Bold"/>
                         <TextBlock x:Name="CartCount" Text="0" FontSize="29" Foreground="#B7FF00" FontWeight="Bold" Margin="0,7,0,0"/>
                     </StackPanel>
                 </Border>
-                <Border Background="#121613" BorderBrush="#29332B" BorderThickness="1" Padding="17" Margin="5">
+                <Border Background="#121613" BorderBrush="#29332B" BorderThickness="1" CornerRadius="12" Padding="17" Margin="5">
                     <StackPanel>
                         <TextBlock Text="KEDVENCEK" Foreground="#A0AAA1" FontSize="10" FontWeight="Bold"/>
                         <TextBlock x:Name="FavoriteCount" Text="0" FontSize="29" Foreground="#B7FF00" FontWeight="Bold" Margin="0,7,0,0"/>
                     </StackPanel>
                 </Border>
             </UniformGrid>
-            <Border Grid.Row="2" Background="#121613" BorderBrush="#29332B" BorderThickness="1" Padding="24">
+            <Border Grid.Row="2" Background="#121613" BorderBrush="#29332B" BorderThickness="1" CornerRadius="16" Padding="24">
                 <StackPanel VerticalAlignment="Top">
                     <TextBlock Text="GYORS ELÉRÉS" Foreground="#B7FF00" FontSize="11" FontWeight="Bold"/>
                     <TextBlock Text="Mit szeretnél csinálni?" FontSize="22" FontWeight="SemiBold" Margin="0,6,0,4"/>
                     <TextBlock Text="Válaszd ki a bal oldali menüből a kívánt funkciót." Foreground="#A0AAA1" FontSize="13" Margin="0,0,0,18"/>
                     <WrapPanel>
                         <Button Content="Termékek megnyitása  →" Click="Products_Click" Padding="18,12"/>
-                        <Button Content="Kosár megnyitása  →" Click="Cart_Click" Padding="18,12" Background="#283329" Foreground="White"/>
-                        <Button Content="Rendeléseim  →" Click="MyOrders_Click" Padding="18,12" Background="#283329" Foreground="White"/>
+                        <Button Style="{StaticResource SecondaryButton}" Content="Kosár megnyitása  →" Click="Cart_Click" Padding="18,12"/>
+                        <Button Style="{StaticResource SecondaryButton}" Content="Rendeléseim  →" Click="MyOrders_Click" Padding="18,12"/>
                     </WrapPanel>
                 </StackPanel>
             </Border>

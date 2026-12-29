@@ -24,11 +24,13 @@ public static class Ui
         new() { Text=text, FontSize=size, FontWeight=bold?FontWeights.SemiBold:FontWeights.Normal, Foreground=color??Brushes.White, Margin=new Thickness(4), TextWrapping=TextWrapping.Wrap };
     public static Button Button(string text, RoutedEventHandler click, bool secondary=false)
     {
-        var b = new Button { Content=text, Padding=new Thickness(14,8,14,8), Margin=new Thickness(4), FontWeight=FontWeights.SemiBold, Cursor=System.Windows.Input.Cursors.Hand };
-        b.Background=secondary?new SolidColorBrush(Color.FromRgb(40,50,42)):Accent;
-        b.Foreground=secondary?Brushes.White:new SolidColorBrush(Color.FromRgb(10,15,8));
-        b.BorderBrush=secondary?new SolidColorBrush(Color.FromRgb(65,80,68)):Accent;
-        b.Click += click; return b;
+        var b = new Button
+        {
+            Content = text,
+            Style = (Style)Application.Current.FindResource(secondary ? "SecondaryButton" : "GearButtonBase")
+        };
+        b.Click += click;
+        return b;
     }
     public static TextBox Input(string value="", string? hint=null)
     {
@@ -45,6 +47,6 @@ public static class Ui
     {
         var p=new StackPanel(); foreach(var c in children) p.Children.Add(c); return p;
     }
-    public static Border Card(UIElement child) => new() { Child=child, Background=Panel, BorderBrush=new SolidColorBrush(Color.FromRgb(41,51,43)), BorderThickness=new Thickness(1), Padding=new Thickness(14), Margin=new Thickness(6) };
+    public static Border Card(UIElement child) => new() { Child=child, Background=Panel, BorderBrush=new SolidColorBrush(Color.FromRgb(41,51,43)), BorderThickness=new Thickness(1), Padding=new Thickness(14), Margin=new Thickness(6), CornerRadius = new CornerRadius(12) };
     public static void Error(Exception ex) => MessageBox.Show(ex.Message,"GamerGear – hiba",MessageBoxButton.OK,MessageBoxImage.Warning);
 }
