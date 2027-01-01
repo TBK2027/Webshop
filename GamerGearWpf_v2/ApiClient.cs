@@ -43,7 +43,7 @@ public class ApiClient
         void Add(string key, string value) { if (!string.IsNullOrWhiteSpace(value)) query.Add($"{key}={Uri.EscapeDataString(value)}"); }
         Add("search", search); Add("category", category); Add("brand", brand);
         Add("minPrice", minPrice); Add("maxPrice", maxPrice);
-        if (sort != "default") Add("sort", sort);
+        if (!string.IsNullOrWhiteSpace(sort) && sort != "default") Add("sort", sort);
         var path = "products" + (query.Count == 0 ? "" : "?" + string.Join("&", query));
         return await SendAsync<List<Product>>(HttpMethod.Get, path) ?? [];
     }

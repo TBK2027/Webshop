@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 
 namespace GamerGearWpf;
@@ -26,7 +27,18 @@ public class ProductsWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
         category.MinWidth=130; brand.MinWidth=130; sort.MinWidth=150;
-        sort.ItemsSource=new[]{"default","price-asc","price-desc","name-asc"}; sort.SelectedIndex=0;
+
+        sort.DisplayMemberPath = "Value";
+        sort.SelectedValuePath = "Key";
+
+        sort.ItemsSource = new[]
+        {
+            new KeyValuePair<string, string>("price-asc", "Ár szerint növekvő"),
+            new KeyValuePair<string, string>("price-desc", "Ár szerint csökkenő"),
+            new KeyValuePair<string, string>("name-asc", "Név szerint A–Z")
+        };
+        // Üres kiválasztás = szerveroldali alapértelmezett sorrend.
+        sort.SelectedIndex = -1;
 
         var filter = new WrapPanel
         {
@@ -143,24 +155,61 @@ public class ProductsWindow : Window
 
 
         grid.AutoGenerateColumns = true;
-
         grid.IsReadOnly = true;
-
-        grid.SelectionMode =
-            DataGridSelectionMode.Single;
-
-        grid.HorizontalAlignment =
-            HorizontalAlignment.Stretch;
-
-        grid.VerticalAlignment =
-            VerticalAlignment.Stretch;
-
+        grid.SelectionMode = DataGridSelectionMode.Single;
+        grid.HorizontalAlignment = HorizontalAlignment.Stretch;
+        grid.VerticalAlignment = VerticalAlignment.Stretch;
+        grid.MinColumnWidth = 65;
+        grid.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
         grid.AutoGeneratingColumn += (sender, e) =>
         {
-            if (e.PropertyName == nameof(Product.Image))
+            if (e.PropertyName == nameof(Product.Image)) { e.Cancel = true; return; }
+            e.Column.Header = e.PropertyName switch
             {
-                e.Cancel = true;
+                nameof(Product.Id) => "Azonosító",
+                nameof(Product.Name) => "Termék neve",
+                nameof(Product.Category) => "Kategória",
+                nameof(Product.Brand) => "Márka",
+                nameof(Product.Price) => "Ár (Ft)",
+                nameof(Product.Badge) => "Jelölés",
+                nameof(Product.Description) => "Leírás",
+                nameof(Product.CreatedAt) => "Létrehozás dátuma",
+                _ => e.PropertyName
+            };
+            e.Column.HeaderStyle = new Style(typeof(DataGridColumnHeader))
+            {
+                Setters =
+                {
+                    new Setter(Control.HorizontalContentAlignmentProperty, HorizontalAlignment.Left),
+                    new Setter(Control.PaddingProperty, new Thickness(9, 7, 9, 7))
+                }
+            };
+            if (e.PropertyName == nameof(Product.Id)) e.Column.Width = 75;
+            else if (e.PropertyName == nameof(Product.Name))
+            {
+                e.Column.Width = new DataGridLength(1, DataGridLengthUnitType.Star);
+                e.Column.MinWidth = 150;
+                if (e.Column is DataGridTextColumn nc) nc.ElementStyle = CellTextStyle();
             }
+            else if (e.PropertyName == nameof(Product.Category)) e.Column.Width = 115;
+            else if (e.PropertyName == nameof(Product.Brand)) e.Column.Width = 105;
+            else if (e.PropertyName == nameof(Product.Price))
+            {
+                e.Column.Width = 105;
+                if (e.Column is DataGridTextColumn pc)
+                    pc.Binding = new Binding(nameof(Product.Price)) { StringFormat = "{0:N0} Ft", ConverterCulture = System.Globalization.CultureInfo.GetCultureInfo("hu-HU") };
+            }
+            else if (e.PropertyName == nameof(Product.Badge)) e.Column.Width = 90;
+            else if (e.PropertyName == nameof(Product.Description))
+            {
+                e.Column.Width = 190; e.Column.MinWidth = 130;
+                if (e.Column is DataGridTextColumn dc)
+                {
+                    dc.ElementStyle = CellTextStyle(true);
+                    dc.Binding = new Binding(nameof(Product.Description)) { TargetNullValue = "" };
+                }
+            }
+            else if (e.PropertyName == nameof(Product.CreatedAt)) e.Column.Width = 145;
         };
 
         var root = new Grid();
@@ -251,6 +300,19 @@ public class ProductsWindow : Window
         Loaded += async (_, __) => await Load();
     }
 
+    private static Style CellTextStyle(bool ellipsis = false)
+    {
+        var style = new Style(typeof(TextBlock));
+        style.Setters.Add(new Setter(TextBlock.TextWrappingProperty, ellipsis ? TextWrapping.NoWrap : TextWrapping.Wrap));
+        style.Setters.Add(new Setter(TextBlock.VerticalAlignmentProperty, VerticalAlignment.Center));
+        if (ellipsis)
+        {
+            style.Setters.Add(new Setter(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis));
+            style.Setters.Add(new Setter(TextBlock.ToolTipProperty, new Binding()));
+        }
+        return style;
+    }
+
     private StackPanel CreateFilterField(
     string label,
     FrameworkElement control,
@@ -276,16 +338,33 @@ public class ProductsWindow : Window
     {
         try
         {
-            products=await MainWindow.Api.GetProductsAsync(search.Text,category.SelectedItem?.ToString()??"",brand.SelectedItem?.ToString()??"",min.Text,max.Text,sort.SelectedItem?.ToString()??"default");
+            products = await MainWindow.Api.GetProductsAsync(
+                search.Text,
+                category.SelectedItem?.ToString() == "Összes kategória" ? "" : category.SelectedItem?.ToString() ?? "",
+                brand.SelectedItem?.ToString() == "Összes márka" ? "" : brand.SelectedItem?.ToString() ?? "",
+                min.Text,
+                max.Text,
+                sort.SelectedValue?.ToString() ?? ""
+            );
+
             grid.ItemsSource=products;
             var all=await MainWindow.Api.GetProductsAsync();
-            category.ItemsSource=new[]{""}.Concat(all.Select(x=>x.Category).Distinct().OrderBy(x=>x)).ToList();
-            brand.ItemsSource=new[]{""}.Concat(all.Select(x=>x.Brand).Distinct().OrderBy(x=>x)).ToList();
+            var selectedCategory = category.SelectedItem?.ToString();
+            var selectedBrand = brand.SelectedItem?.ToString();
+            category.ItemsSource = new[] { "Összes kategória" }.Concat(all.Select(x => x.Category).Distinct().OrderBy(x => x)).ToList();
+            brand.ItemsSource = new[] { "Összes márka" }.Concat(all.Select(x => x.Brand).Distinct().OrderBy(x => x)).ToList();
+            category.SelectedItem = category.Items.Contains(selectedCategory) ? selectedCategory : "Összes kategória";
+            brand.SelectedItem = brand.Items.Contains(selectedBrand) ? selectedBrand : "Összes márka";
         }
         catch(Exception ex){Ui.Error(ex);}
     }
     Product? Selected=>grid.SelectedItem as Product;
-    void Reset(){search.Clear();min.Clear();max.Clear();category.SelectedIndex=0;brand.SelectedIndex=0;sort.SelectedIndex=0;_ = Load();}
+    void Reset()
+    {
+        search.Clear(); min.Clear(); max.Clear();
+        category.SelectedIndex = 0; brand.SelectedIndex = 0; sort.SelectedIndex = -1;
+        _ = Load();
+    }
     void OpenDetails(){if(Selected is {} p)new ProductDetailsWindow(p){Owner=this}.ShowDialog();else MessageBox.Show("Válassz ki egy terméket.");}
     async Task AddCart()
     {

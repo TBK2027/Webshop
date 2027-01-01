@@ -20,7 +20,7 @@
             <Setter Property="Foreground" Value="#F2F5F1"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
-        <!-- Explicit TextBlock in template: implicit application TextBlock style cannot turn button labels white. -->
+
         <Style x:Key="GearButtonBase" TargetType="Button">
             <Setter Property="Background" Value="#B7FF00"/>
             <Setter Property="Foreground" Value="#090B0A"/>
@@ -37,6 +37,9 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                            <Border.RenderTransform>
+                                <ScaleTransform ScaleX="1" ScaleY="1"/>
+                            </Border.RenderTransform>
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True">
                                 <ContentPresenter.ContentTemplate>
                                     <DataTemplate>
@@ -45,39 +48,126 @@
                                 </ContentPresenter.ContentTemplate>
                             </ContentPresenter>
                         </Border>
+
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#D0FF55"/></Trigger>
-                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Background" Value="#9CDB00"/></Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#F2F5F1"/><Setter TargetName="Surface" Property="BorderThickness" Value="1"/></Trigger>
-                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.4"/></Trigger>
+                            <!-- Finom elmozdulás, színváltás nélkül -->
+                            <Trigger Property="IsMouseOver" Value="True">
+
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="Surface"
+                                                Storyboard.TargetProperty=
+                                                "(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                To="1.06"
+                                                Duration="0:0:0.18"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="Surface"
+                                                Storyboard.TargetProperty=
+                                                "(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                To="1"
+                                                Duration="0:0:0.18"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+
+                            <!-- Kattintáskor finoman visszanyomódik -->
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Surface"
+                                    Property="Opacity"
+                                    Value="0.85"/>
+                            </Trigger>
+
+                            <!-- Billentyűzetes fókusz -->
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Surface"
+                                    Property="BorderBrush"
+                                    Value="#B7FF00"/>
+                                <Setter TargetName="Surface"
+                                    Property="BorderThickness"
+                                    Value="1"/>
+                            </Trigger>
+
+                            <!-- Letiltott gomb -->
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Surface"
+                                    Property="Opacity"
+                                    Value="0.4"/>
+                            </Trigger>
                         </ControlTemplate.Triggers>
+
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
+        
         <Style TargetType="Button" BasedOn="{StaticResource GearButtonBase}"/>
-        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource GearButtonBase}">
+        <Style x:Key="SecondaryButton"
+           TargetType="Button"
+           BasedOn="{StaticResource GearButtonBase}">
+            
             <Setter Property="Background" Value="#263222"/>
             <Setter Property="Foreground" Value="#D0FF55"/>
             <Setter Property="BorderBrush" Value="#405139"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#FFFFFF"/></Trigger>
-            </Style.Triggers>
         </Style>
+
         <Style x:Key="NavButton" TargetType="Button" BasedOn="{StaticResource GearButtonBase}">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="#E5EAE5"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
             <Setter Property="Padding" Value="12,9"/>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#090B0A"/></Trigger>
-            </Style.Triggers>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <Border.RenderTransform><TranslateTransform X="0"/></Border.RenderTransform>
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="Surface"
+                                        Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                        To="4" Duration="0:0:0.18"/>
+                                </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                                <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="Surface"
+                                        Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                        To="0" Duration="0:0:0.18"/>
+                                </Storyboard></BeginStoryboard></Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
+
         <Style x:Key="ActiveNavButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
         </Style>
+        
         <Style TargetType="TextBox">
             <Setter Property="Background" Value="{StaticResource InputBg}"/>
             <Setter Property="Foreground" Value="#F2F5F1"/>
@@ -88,6 +178,7 @@
             <Setter Property="Margin" Value="4"/>
             <Setter Property="SelectionBrush" Value="#5577AA00"/>
         </Style>
+        
         <Style TargetType="PasswordBox">
             <Setter Property="Background" Value="{StaticResource InputBg}"/>
             <Setter Property="Foreground" Value="#F2F5F1"/>
@@ -95,6 +186,7 @@
             <Setter Property="Padding" Value="9"/>
             <Setter Property="Margin" Value="4"/>
         </Style>
+        
         <Style TargetType="ComboBox">
             <Setter Property="Background" Value="#19211B"/>
             <Setter Property="Foreground" Value="#F2F5F1"/>
@@ -148,6 +240,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        
         <Style TargetType="ComboBoxItem">
             <Setter Property="Background" Value="#121613"/>
             <Setter Property="Foreground" Value="#F2F5F1"/>
@@ -164,6 +257,7 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
+        
         <Style TargetType="DataGrid">
             <Setter Property="Background" Value="#121613"/>
             <Setter Property="Foreground" Value="#F2F5F1"/>
@@ -188,6 +282,7 @@
                     </Style>
                 </Setter.Value>
             </Setter>
+            
             <Setter Property="CellStyle">
                 <Setter.Value>
                     <Style TargetType="DataGridCell">
@@ -205,6 +300,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        
         <Style TargetType="ListBox">
             <Setter Property="Background" Value="#121613"/>
             <Setter Property="Foreground" Value="#F2F5F1"/>
@@ -212,6 +308,7 @@
             <Setter Property="Margin" Value="4"/>
             <Setter Property="Padding" Value="5"/>
         </Style>
+        
         <Style TargetType="ListBoxItem">
             <Setter Property="Foreground" Value="#F2F5F1"/>
             <Setter Property="Padding" Value="9"/>
